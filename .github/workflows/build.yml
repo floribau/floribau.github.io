@@ -126,9 +126,6 @@ jobs:
       id: pages
       uses: actions/configure-pages@v5
 
-    - name: Update Hugo Modules
-      run: hugo mod get -u github.com/HugoBlox/kit/modules/blox
-
     - name: Build with Hugo
       env:
         HUGO_ENVIRONMENT: production
