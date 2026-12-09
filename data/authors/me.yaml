@@ -10,7 +10,7 @@ name:
   pronouns: he/him
 role: M.Sc. Computer Science student
 bio: |
-  TODO
+  I am a master's student in Computer Science at EPFL, specializing in AI & Data Science. I am passionate about all sorts of AI and ML. 
 
 affiliations:
   - name: EPFL
@@ -72,20 +72,20 @@ experience:
       Automated data processing (Python), tested and fixed software (TypeScript).
 
 teaching:
-  - course: Placeholder Course 1 (e.g., Introduction to Machine Learning)
+  - course: Software Engineering Practical
     role: Teaching Assistant
-    institution: École Polytechnique Fédérale de Lausanne
-    start: 2026-09-01
-    end: 2026-12-31
-    summary: |
-      TODO: Describe your teaching responsibilities (exercise sessions, office hours, grading, etc.).
-  - course: Placeholder Course 2 (e.g., Algorithms & Data Structures)
-    role: Undergraduate Teaching Assistant
     institution: University of Mannheim
-    start: 2024-02-01
-    end: 2024-06-30
+    start: 2024-03-01
+    end: 2024-05-31
     summary: |
-      TODO: Describe your teaching responsibilities.
+      Coached three student groups on software engineering projects in Java.
+  - course: Practical Computer Science
+    role: Teaching Assistant
+    institution: University of Mannheim
+    start: 2022-09-01
+    end: 2023-02-28
+    summary: |
+      Taught lecture contents and instructed course related exercises in Java.
 
 skills:
   - name: Technical Skills
