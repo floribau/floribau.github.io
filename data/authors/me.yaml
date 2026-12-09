@@ -71,6 +71,22 @@ experience:
     summary: |
       Automated data processing (Python), tested and fixed software (TypeScript).
 
+teaching:
+  - course: Placeholder Course 1 (e.g., Introduction to Machine Learning)
+    role: Teaching Assistant
+    institution: École Polytechnique Fédérale de Lausanne
+    start: 2026-09-01
+    end: 2026-12-31
+    summary: |
+      TODO: Describe your teaching responsibilities (exercise sessions, office hours, grading, etc.).
+  - course: Placeholder Course 2 (e.g., Algorithms & Data Structures)
+    role: Undergraduate Teaching Assistant
+    institution: University of Mannheim
+    start: 2024-02-01
+    end: 2024-06-30
+    summary: |
+      TODO: Describe your teaching responsibilities.
+
 skills:
   - name: Technical Skills
     items:

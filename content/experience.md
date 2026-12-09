@@ -18,6 +18,12 @@ sections:
       date_format: 'January 2006'
       # Education or Experience section first?
       is_education_first: false
+  - block: resume-teaching
+    content:
+      title: Teaching
+      username: me
+    design:
+      date_format: 'January 2006'
   - block: resume-skills
     content:
       title: Skills & Hobbies

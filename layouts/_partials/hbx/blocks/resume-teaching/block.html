@@ -1,0 +1,265 @@
+{{/* Custom Hugo Blox: Teaching Experience (styled after resume-experience) */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $design := $block.design }}
+{{ if not (reflect.IsMap $design) }}{{ $design = dict }}{{ end }}
+
+{{ $title := "Teaching" }}
+{{ $title_raw := index $content "title" }}
+{{ if eq (printf "%T" $title_raw) "string" }}
+  {{ $title = strings.TrimSpace $title_raw | default "Teaching" }}
+{{ end }}
+
+{{ $username := "me" }}
+{{ $username_raw := index $content "username" }}
+{{ if eq (printf "%T" $username_raw) "string" }}
+  {{ $username = strings.TrimSpace $username_raw | default "me" }}
+{{ end }}
+
+{{ $slug := $username | urlize }}
+{{ $authors := partialCached "functions/get_authors_data" . site.Language.Lang }}
+{{ $data := dict }}
+{{ if reflect.IsMap $authors }}
+  {{ with index $authors $slug }}
+    {{ if reflect.IsMap . }}{{ $data = . }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $date_format := "Jan 2006" }}
+{{ $date_format_raw := index $design "date_format" }}
+{{ if eq (printf "%T" $date_format_raw) "string" }}
+  {{ $date_format = strings.TrimSpace $date_format_raw | default "Jan 2006" }}
+{{ end }}
+
+{{ $teaching_raw := index $data "teaching" }}
+{{ $teaching_iter := slice }}
+{{ if reflect.IsSlice $teaching_raw }}
+  {{ $teaching_iter = $teaching_raw }}
+{{ else if and $teaching_raw (reflect.IsMap $teaching_raw) }}
+  {{ $teaching_iter = slice $teaching_raw }}
+{{ end }}
+
+{{ $teaching := slice }}
+{{ if gt (len $teaching_iter) 0 }}
+  {{ range $teaching_iter }}
+    {{ if reflect.IsMap . }}
+      {{ $course := "" }}
+      {{ $role := "" }}
+      {{ $institution := "" }}
+      {{ $term := "" }}
+      {{ $start := "" }}
+      {{ $end := "" }}
+      {{ $summary := "" }}
+      {{ $icon := "" }}
+      {{ $tags := slice }}
+      {{ $button_url := "" }}
+      {{ $button_text := "" }}
+      {{ $button_icon := "" }}
+
+      {{ with index . "course" }}{{ $course = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ if not $course }}{{ with index . "title" }}{{ $course = strings.TrimSpace (printf "%v" .) }}{{ end }}{{ end }}
+      {{ with index . "role" }}{{ $role = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "institution" }}{{ $institution = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ if not $institution }}{{ with index . "org" }}{{ $institution = strings.TrimSpace (printf "%v" .) }}{{ end }}{{ end }}
+      {{ with index . "term" }}{{ $term = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "start" }}{{ $start = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ if not $start }}{{ with index . "date_start" }}{{ $start = strings.TrimSpace (printf "%v" .) }}{{ end }}{{ end }}
+      {{ with index . "end" }}{{ $end = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ if not $end }}{{ with index . "date_end" }}{{ $end = strings.TrimSpace (printf "%v" .) }}{{ end }}{{ end }}
+      {{ with index . "summary" }}{{ $summary = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "icon" }}{{ $icon = strings.TrimSpace (printf "%v" .) }}{{ end }}
+
+      {{ $tags_raw := index . "tags" }}
+      {{ if reflect.IsSlice $tags_raw }}
+        {{ range $tags_raw }}
+          {{ $tag := strings.TrimSpace (printf "%v" .) }}
+          {{ if $tag }}{{ $tags = $tags | append $tag }}{{ end }}
+        {{ end }}
+      {{ else if eq (printf "%T" $tags_raw) "string" }}
+        {{ $tag_string := strings.TrimSpace $tags_raw }}
+        {{ if $tag_string }}
+          {{ if strings.Contains $tag_string "," }}
+            {{ range (split $tag_string ",") }}
+              {{ $tag := strings.TrimSpace . }}
+              {{ if $tag }}{{ $tags = $tags | append $tag }}{{ end }}
+            {{ end }}
+          {{ else }}
+            {{ $tags = slice $tag_string }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      {{ $button_raw := index . "button" }}
+      {{ if reflect.IsMap $button_raw }}
+        {{ with index $button_raw "url" }}{{ $button_url = strings.TrimSpace (printf "%v" .) }}{{ end }}
+        {{ with index $button_raw "text" }}{{ $button_text = strings.TrimSpace (printf "%v" .) }}{{ end }}
+        {{ with index $button_raw "icon" }}{{ $button_icon = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ end }}
+
+      {{ if or $course $role $institution }}
+        {{ $teaching = $teaching | append (dict "course" $course "role" $role "institution" $institution "term" $term "start" $start "end" $end "summary" $summary "icon" $icon "tags" $tags "button" (dict "url" $button_url "text" $button_text "icon" $button_icon)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if gt (len $teaching) 0 }}
+<div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+  <div class="w-full">
+    <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ $title | emojify | $page.RenderString }}</h2>
+
+    {{/* Timeline container */}}
+    <div class="relative">
+      {{/* Gradient timeline line */}}
+      <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-primary-400 to-primary-600/50"></div>
+
+      {{/* Teaching items */}}
+      <div class="space-y-8">
+        {{ range $idx, $item := $teaching }}
+        {{/* Card wrapper */}}
+        <div class="group relative pl-12 sm:pl-16">
+
+          {{/* Timeline marker */}}
+          <div class="absolute left-0 sm:left-2 top-6 flex items-center justify-center">
+            <div class="relative">
+              <div class="absolute inset-0 w-8 h-8 bg-primary-500/30 rounded-full blur-md group-hover:bg-primary-500/50 transition-all duration-300"></div>
+              <div class="relative w-8 h-8 bg-white dark:bg-gray-900 border-2 border-primary-500 rounded-full flex items-center justify-center group-hover:border-primary-400 group-hover:scale-110 transition-all duration-300">
+                {{ $icon := index $item "icon" }}
+                {{ if $icon }}
+                  {{ partial "functions/get_icon" (dict "name" $icon "attributes" "class='w-4 h-4 text-primary-600 dark:text-primary-400'") }}
+                {{ else }}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-4 h-4 text-primary-600 dark:text-primary-400">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                  </svg>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+
+          {{/* Content card */}}
+          <div class="relative bg-white dark:bg-white/[0.02] backdrop-blur-sm rounded-xl border border-gray-200 dark:border-white/[0.06] p-6 hover:bg-gray-50 dark:hover:bg-white/[0.04] hover:border-primary-300 dark:hover:border-primary-500/30 transition-all duration-300 group-hover:translate-x-1 shadow-sm dark:shadow-none">
+
+            {{/* Header row */}}
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+              <div>
+                {{ $course := index $item "course" }}
+                {{ $role := index $item "role" }}
+                {{ $institution := index $item "institution" }}
+                {{/* Course title (falls back to role if no course set) */}}
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                  {{ $course | default $role }}
+                </h3>
+                {{/* Role & Institution */}}
+                {{ $subtitle := "" }}
+                {{ if and $course $role $institution }}
+                  {{ $subtitle = printf "%s · %s" $role $institution }}
+                {{ else if and $course $role }}
+                  {{ $subtitle = $role }}
+                {{ else if $institution }}
+                  {{ $subtitle = $institution }}
+                {{ end }}
+                {{ with $subtitle }}
+                <p class="text-primary-600 dark:text-primary-400 font-medium mt-1">
+                  {{ . }}
+                </p>
+                {{ end }}
+              </div>
+
+              {{/* Date / Term badge */}}
+              {{ $term := index $item "term" }}
+              {{ $start := index $item "start" }}
+              {{ $end := index $item "end" }}
+              {{ if or $term $start $end }}
+              <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <time>
+                  {{ if $term }}
+                    {{ $term }}
+                  {{ else }}
+                    {{ if $start }}
+                      {{ $parsed := try (time $start) }}
+                      {{ if not $parsed.Err }}
+                        {{ $parsed.Value | time.Format $date_format }} –
+                      {{ else }}
+                        {{ $start }} –
+                      {{ end }}
+                    {{ end }}
+                    {{ if $end }}
+                      {{ $parsed := try (time $end) }}
+                      {{ if not $parsed.Err }}
+                        {{ $parsed.Value | time.Format $date_format }}
+                      {{ else }}
+                        {{ $end }}
+                      {{ end }}
+                    {{ else }}
+                      <span class="text-primary-600 dark:text-primary-400 font-medium">{{ i18n "present" | default "Present" }}</span>
+                    {{ end }}
+                  {{ end }}
+                </time>
+              </div>
+              {{ end }}
+            </div>
+
+            {{/* Description */}}
+            {{ with index $item "summary" }}
+            <div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
+              {{ . | emojify | $page.RenderString }}
+            </div>
+            {{ end }}
+
+            {{/* Tags */}}
+            {{ with index $item "tags" }}
+            <div class="flex flex-wrap gap-2 mt-4">
+              {{ range . }}
+              <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-primary-100 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-500/20">
+                {{ . }}
+              </span>
+              {{ end }}
+            </div>
+            {{ end }}
+
+            {{/* Action button */}}
+            {{ $button := index $item "button" }}
+            {{ if reflect.IsMap $button }}
+              {{ $button_url := index $button "url" }}
+              {{ $button_text := index $button "text" | default "Learn more" }}
+              {{ $button_icon := index $button "icon" }}
+              {{ if $button_url }}
+              {{ $button_link := $button_url }}
+              {{ $button_target := "" }}
+              {{ $button_scheme := (urls.Parse $button_link).Scheme }}
+              {{ if not $button_scheme }}
+                {{ if not (hasPrefix $button_link "#") }}
+                  {{ $button_link = $button_link | relLangURL }}
+                {{ end }}
+                {{ if eq (path.Ext $button_link) ".pdf" }}{{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
+              {{ else if in (slice "http" "https") $button_scheme }}
+                {{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}
+              {{ end }}
+              <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
+                <a href="{{ $button_link | safeURL }}" {{ $button_target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  {{ with $button_icon }}
+                    {{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}
+                  {{ end }}
+                  {{ $button_text }}
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}
