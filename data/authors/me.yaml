@@ -10,7 +10,7 @@ name:
   pronouns: he/him
 role: M.Sc. Computer Science student
 bio: |
-  I am a master's student in Computer Science at EPFL, specializing in AI & Data Science. I am passionate about all sorts of AI and ML. 
+  I am a master's student in Computer Science at EPFL, specializing in AI & Data Science. I am passionate about all sorts of AI and ML. TODO WORK EXPERIENCE. Outside of work, I enjoy hiking in the Swiss Alps and playing table tennis.
 
 affiliations:
   - name: EPFL
@@ -52,18 +52,29 @@ experience:
     end: 2026-07-31
     summary: |
       Developed tools and evaluations for equations output in Google Search AI Mode.
+    tags:
+      - Large Language Models
+      - Benchmarking
   - role: Innovation Hacking Working Student
     org: TNG Technology Consulting
     start: 2025-10-01
     end: 2026-03-31
     summary: |
-      Research on on-device LLM text summarization (Python, Ollama, vLLM).
+      Research on on-device LLM text summarization.
+    tags:
+      - Large Language Models
+      - Benchmarking
+      - Ollama
+      - vLLM
   - role: Junior Data Scientist
     org: adago
     start: 2025-01-16
     end: 2025-07-18
     summary: |
-      Developed the production planning module for adago's IntelliTwin and implemented RL algorithms (GRPO, PPO, RLOO) for classic RL tasks (Gymnasium) with PyTorch.
+      Developed the production planning module for adago's IntelliTwin and implemented RL algorithms (GRPO, PPO, RLOO) for classic RL tasks.
+    tags:
+      - Reinforcement Learning
+      - PyTorch
   - role: Product & Tech Intern
     org: MYTERIAL
     start: 2023-01-03
@@ -88,22 +99,32 @@ teaching:
       Taught lecture contents and instructed course related exercises in Java.
 
 skills:
-  - name: Technical Skills
+  - name: Research Areas
+    items:
+      - label: Machine Learning
+        level: 5
+      - label: Large Language Models
+        level: 5
+      - label: Reinforcement Learning
+        level: 4
+  - name: Programming Languages
     items:
       - label: Python
         level: 5
-      - label: Machine Learning
+      - label: Java
         level: 5
-      - label: Cloud Computing
+      - label: SQL
         level: 4
-  - name: Research & Communication
+      - label: TypeScript
+        level: 3
+  - name: Technical Skills
     items:
-      - label: Academic Writing
+      - label: Git
         level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
+      - label: Dependency Management Tools
+        level: 5
+      - label: Testing
+        level: 5
 
 languages:
   - name: German
