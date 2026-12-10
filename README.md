@@ -2,6 +2,8 @@
 
 Source code for my personal portfolio website, live at **[floribau.github.io](https://floribau.github.io/)**.
 
+[![Bio page preview](assets/media/bio-page-sample.png)](https://floribau.github.io/)
+
 Built with [Hugo](https://gohugo.io/) and the [HugoBlox Academic CV](https://github.com/HugoBlox/kit) template, styled with Tailwind CSS, and deployed automatically to GitHub Pages via GitHub Actions.
 
 ## Structure
