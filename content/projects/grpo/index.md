@@ -1,6 +1,6 @@
 ---
 title: GRPO
-date: 2025-05-01
+date: 2025-07-18
 links:
   - type: code
     url: https://github.com/floribau/stable-baselines3-contrib-grpo/tree/contrib-grpo
