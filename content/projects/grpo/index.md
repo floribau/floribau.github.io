@@ -15,6 +15,6 @@ I implemented an open source version of DeepSeek's GRPO algorithm ([Shao et al.,
 
 <!--more-->
 
-## References
+### References
 
 - Shao, Z., et al. (2024). *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*. [arXiv:2402.03300](https://arxiv.org/abs/2402.03300)
