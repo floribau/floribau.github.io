@@ -63,7 +63,7 @@ experience:
     start: 2025-01-16
     end: 2025-07-18
     summary: |
-      Developed the production planning module for adago’s IntelliTwin and implemented RL algorithms (GRPO, PPO, RLOO) for classic RL tasks (Gymnasium) with PyTorch.
+      Developed the production planning module for adago's IntelliTwin and implemented RL algorithms (GRPO, PPO, RLOO) for classic RL tasks (Gymnasium) with PyTorch.
   - role: Product & Tech Intern
     org: MYTERIAL
     start: 2023-01-03
