@@ -8,12 +8,12 @@ name:
   alternate: ''  # Example: 王伟
   pronunciation: ''  # Example: Wáng Wěi
   pronouns: he/him
-role: M.Sc. Computer Science student
+role: M.Sc. Computer Science
 bio: |
   I am a master's student in Computer Science at EPFL, specializing in AI & Data Science. I am passionate about all sorts of AI and ML. TODO WORK EXPERIENCE. Outside of work, I enjoy hiking in the Swiss Alps and playing table tennis.
 
 affiliations:
-  - name: EPFL
+  - name: École Polytechnique Fédérale de Lausanne (EPFL)
     url: https://www.epfl.ch/en/
 
 links:
@@ -32,14 +32,22 @@ interests:
 
 education:
   - degree: M.Sc. Computer Science
-    institution: École Polytechnique Fédérale de Lausanne
+    institution: École Polytechnique Fédérale de Lausanne (EPFL)
     start: 2026-09-01
     summary: |
       Specialization in AI & Data Science.
+  - degree: B.Sc. Informatics
+    institution: Technical University of Munich (TUM)
+    start: 2025-10-01
+    end: 2026-03-31
+    summary: |
+      Computer engineering courses in preparation of master's studies.
   - degree: B.Sc. Business Informatics
     institution: University of Mannheim
     start: 2021-09-01
     end: 2025-03-31
+    summary: |
+      Specializations in theoretical computer science and AI.
     button:
       text: Download thesis
       url: /uploads/bachelor-thesis.pdf
@@ -51,7 +59,7 @@ experience:
     start: 2026-05-04
     end: 2026-07-31
     summary: |
-      Developed tools and evaluations for equations output in Google Search AI Mode.
+      Developed tools and evaluations for equation outputs in Google Search AI Mode.
     tags:
       - Large Language Models
       - Benchmarking
@@ -147,7 +155,7 @@ awards:
     summary: Selected as one of five scholarship recipients.
     icon: hero/trophy
   - title: Klaus Murmann Scholarship
-    awarder: Stiftung der Deutschen Wirtschaft
+    awarder: Stiftung der Deutschen Wirtschaft (sdw)
     date: "2021-10-01"
-    summary: TODO
+    summary: Merit-based scholarship. In addition to academic qualifications, the selection criteria include social commitment, determination, general knowledge, networked thinking, and social skills. The sdw offers its scholarship holders, in addition to financial support, a comprehensive interdisciplinary program covering a wide range of economic, social, and political topics, in which "corporate responsibility" forms the common thread.
     icon: hero/trophy
