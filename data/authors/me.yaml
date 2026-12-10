@@ -52,6 +52,12 @@ education:
       text: Download thesis
       url: /uploads/bachelor-thesis.pdf
       icon: hero/arrow-down-tray
+  - degree: B.Comp.Sc. Computer Science
+    institution: Concordia University
+    start: 2023-09-01
+    end: 2023-12-31
+    summary: |
+      Semester abroad in Montréal (Canada).
 
 experience:
   - role: Software Engineering Intern
