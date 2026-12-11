@@ -11,7 +11,7 @@ tags:
   - PyTorch
 ---
 
-I implemented an open source version of DeepSeek's GRPO algorithm ([Shao et al., 2024](https://arxiv.org/abs/2402.03300)) based on stable-baselines3. The project goal was to investigate whether the algorithm could be extended to work in classic RL tasks. I trained the algorithm on various gym environments and evaluated it against PPO and RLOO. The implementation was done with PyTorch.
+I implemented an open source version of DeepSeek's GRPO algorithm ([Shao et al., 2024](https://arxiv.org/abs/2402.03300)) based on stable-baselines3. The project goal was to investigate whether the algorithm could be extended to solve control tasks. I trained and evaluated GRPO against PPO and RLOO on various Gym environments. The implementation was done with PyTorch.
 
 <!--more-->
 
